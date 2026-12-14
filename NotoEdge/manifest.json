@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "字選 • 本機字型",
+  "description": "自動替換網站指定的中文黑體，可選本機字型、設定各站偏好。點一下切換本站，右鍵開啟設定。",
+  "version": "1.1.1",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "fontSettings"
+  ],
+  "icons": {
+    "16": "16.png",
+    "32": "32.png",
+    "48": "48.png",
+    "128": "128.png"
+  },
+  "action": {
+    "default_title": "字選｜點一下切換本站，右鍵調整設定",
+    "default_icon": {
+      "16": "16.png",
+      "32": "32.png",
+      "48": "48.png",
+      "128": "128.png"
+    }
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "font-source.js",
+        "font.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+N"
+      }
+    },
+    "auto": {
+      "description": "將本站恢復為自動判斷"
+    }
+  },
+  "options_page": "options.html"
+}

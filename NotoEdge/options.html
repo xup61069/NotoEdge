@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>字選 · 字型設定</title>
+    <link rel="icon" href="32.png" />
+    <link rel="stylesheet" href="options.css" />
+    <script defer src="font-source.js"></script>
+    <script defer src="options.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <img src="48.png" alt="" width="36" height="36" />
+        <h1>字選</h1>
+        <span>字型設定</span>
+      </div>
+      <label><input id="paused" type="checkbox" role="switch" />暫停所有網站</label>
+    </header>
+    <main>
+      <section>
+        <h2>預設字型</h2>
+        <p id="count">可搜尋本機字型，或直接輸入字型全名。</p>
+        <datalist id="fonts"></datalist>
+        <form id="defaults">
+          <input
+            type="search"
+            list="fonts"
+            id="font"
+            required
+            maxlength="160"
+            autocomplete="off"
+            placeholder="搜尋或輸入本機字型"
+            aria-label="預設字型"
+          />
+          <button type="submit">套用字型</button>
+        </form>
+        <div id="specimen">
+          <div class="meta"><span>字型預覽</span><output id="check"></output></div>
+          <div
+            id="sample"
+            contenteditable="plaintext-only"
+            spellcheck="false"
+            role="textbox"
+            aria-label="編輯預覽文字"
+          >山海之間，微風徐徐。<br />臺灣的四季 Aa 0123456789</div>
+        </div>
+        <label class="row"
+          ><span>保留粗體層次<small>讓標題和重點文字保有粗細差異。</small></span
+          ><input id="bold" type="checkbox" role="switch"
+        /></label>
+        <label class="row"
+          ><span>只替換中日韓字元<small>保留原本的英文字母與阿拉伯數字字型。</small></span
+          ><input id="cjkOnly" type="checkbox" role="switch"
+        /></label>
+      </section>
+      <section>
+        <h2>網站規則</h2>
+        <p>每個子網域可獨立設定。選擇「自動」並留空字型，即可恢復預設。</p>
+        <form id="rule">
+          <label
+            >網站<input
+              id="host"
+              required
+              placeholder="chatgpt.com"
+              autocomplete="off"
+              spellcheck="false"
+          /></label>
+          <label
+            >模式<select id="mode">
+              <option value="on">強制套用</option>
+              <option value="auto">自動</option>
+              <option value="off">停用</option>
+            </select></label
+          >
+          <label
+            >專用字型<input
+              id="siteFont"
+              type="search"
+              list="fonts"
+              maxlength="160"
+              placeholder="沿用預設字型"
+              autocomplete="off"
+          /></label>
+          <button type="submit">儲存規則</button>
+        </form>
+        <output id="error" role="alert"></output>
+        <div id="rules"></div>
+      </section>
+      <footer>
+        <span>設定只儲存在這台裝置</span><button class="link" id="reset">重設所有設定</button>
+      </footer>
+    </main>
+    <div id="notice" role="status"></div>
+  </body>
+</html>

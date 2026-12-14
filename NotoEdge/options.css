@@ -1,0 +1,264 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f5f6f3;
+  --card: #fff;
+  --line: #dce2df;
+  --ink: #1a302c;
+  --soft: #556863;
+  --green: #106554;
+  --tint: #eaf4ee;
+  --warn: #ac3f23;
+  --btn: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121816;
+    --card: #1b2321;
+    --line: #394743;
+    --ink: #eff8f4;
+    --soft: #a8bbb4;
+    --green: #8bdcc5;
+    --tint: #233a33;
+    --warn: #ffaf96;
+    --btn: #11352d;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  width: min(850px, 94%);
+  margin: 0 auto 50px;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px/1.55 'Microsoft JhengHei UI',
+    system-ui,
+    sans-serif;
+}
+header,
+header div,
+header label,
+footer,
+.row,
+.meta,
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header,
+footer,
+.row,
+.meta {
+  justify-content: space-between;
+}
+header {
+  padding: 28px 4px 20px;
+}
+header span,
+footer,
+p,
+small,
+.meta,
+.entry span {
+  color: var(--soft);
+  font-size: 14px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 23px;
+}
+h2 {
+  font-size: 19px;
+  margin-bottom: 4px;
+}
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 26px;
+  margin-bottom: 16px;
+}
+section:first-child {
+  padding-bottom: 8px;
+}
+form {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  margin-top: 16px;
+}
+form label {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: bold;
+}
+#font,
+form label:not(:nth-child(2)) {
+  flex: 1;
+  min-width: 0;
+}
+input:not([type='checkbox']),
+select,
+button {
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  background: var(--card);
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+form label :is(input, select) {
+  display: block;
+  margin-top: 5px;
+  width: 100%;
+  font-weight: 400;
+}
+button,
+label:has(input[type='checkbox']),
+select {
+  cursor: pointer;
+}
+button[type='submit'] {
+  background: var(--green);
+  border-color: transparent;
+  color: var(--btn);
+  font-weight: 700;
+  padding: 0 18px;
+}
+button:hover {
+  filter: brightness(0.91);
+}
+button.link {
+  background: none;
+  border: none;
+  color: var(--green);
+  padding: 0 5px;
+}
+button.link:hover {
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+#specimen {
+  background: var(--tint);
+  margin: 16px 0 6px;
+  padding: 16px 22px;
+  border-radius: 12px;
+}
+.meta {
+  font-size: 13px;
+  color: var(--green);
+}
+#sample {
+  font-size: clamp(20px, 3vw, 32px);
+  line-height: 1.6;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+  max-height: 200px;
+  overflow: auto;
+}
+.row,
+.entry {
+  padding: 14px 0;
+}
+.row + .row,
+.entry {
+  border-top: 1px solid var(--line);
+}
+small {
+  display: block;
+  font-size: 13px;
+  margin-top: 2px;
+}
+input[type='checkbox'] {
+  appearance: none;
+  cursor: pointer;
+  flex: none;
+  background: #828d89;
+  width: 42px;
+  height: 24px;
+  border-radius: 16px;
+  margin: 0;
+  padding: 3px;
+}
+input[type='checkbox']:checked {
+  background: var(--green);
+}
+input[type='checkbox']:before {
+  display: block;
+  content: '';
+  background: white;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+input:checked:before {
+  transform: translateX(18px);
+  background: var(--btn);
+}
+#rules {
+  margin-top: 18px;
+}
+.entry {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.entry:last-child {
+  padding-bottom: 0;
+}
+.entry div {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.entry span {
+  display: block;
+}
+#error,
+.invalid,
+#reset {
+  color: var(--warn) !important;
+}
+footer {
+  padding: 0 6px;
+}
+#notice:not(:empty) {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--card);
+  padding: 10px 20px;
+  border-radius: 10px;
+}
+@media (max-width: 690px) {
+  section {
+    padding: 16px;
+  }
+  #rule {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  header span {
+    display: none;
+  }
+  header {
+    font-size: 14px;
+  }
+  .meta {
+    flex-wrap: wrap;
+  }
+  footer span {
+    font-size: 12px;
+  }
+}
